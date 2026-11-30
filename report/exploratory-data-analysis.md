@@ -8,7 +8,7 @@ The brief asks which characteristics make anime successful, and where to look fo
 
 **Conventions.** Correlations are **Spearman**, which compares rankings so a few giant titles can't dominate. Typical values are **medians**, because audience sizes are extremely skewed.
 
-**Headline result.** Quality is the thread that ties the goals together. Better-rated anime reach bigger audiences (Spearman 0.68), earn far more loyal fans, and are much more likely to grow into franchises: **48%** of originals rated 8+ did, against **7%** of those rated 6 or less.
+**Headline result.** Quality is the thread that ties the goals together. Better-rated anime reach bigger audiences (Spearman 0.68), earn far more loyal fans, and are much more likely to grow into franchises: **47%** of originals rated 8+ did, against **7%** of those rated under 6. These franchise rates will be re-checked after the franchise rule fix in #28.
 
 ## 1. The data at a glance
 
@@ -72,9 +72,9 @@ One or two seasons (**13–26 episodes**) is the sweet spot: median rating 6.81 
 
 An **original** is a first entry (`is_sequel` False). It "grew into a franchise" when its franchise has more entries (`grew_into_franchise()` in `src/capstone/eda.py`). Comparing sequels with originals would be misleading, because only successful shows get sequels (survivorship), so this analysis looks at originals only.
 
-| Rating of the original | 6 or less | 6–7 | 7–8 | 8+ |
+| Rating of the original | under 6 | 6–7 | 7–8 | 8+ |
 |---|---|---|---|---|
-| Share that grew into a franchise | 7% | 18% | 33% | **48%** |
+| Share that grew into a franchise | 7% | 17% | 32% | **47%** |
 
 Overall, **17%** of 11,922 originals grew. Those that grew had far bigger audiences (median **14,379** vs **826** members), higher ratings (6.81 vs 6.10) and more loyal fans. A **high rating plus a large, loyal audience** is the profile of a future franchise.
 
@@ -94,7 +94,7 @@ Overall, **17%** of 11,922 originals grew. Those that grew had far bigger audien
 
 Combining the findings, a strong licensing lead is an **original rated 8+** with an audience at least as large as a typical franchise original (14,379 members). **292** originals qualify:
 
-- **157 proven IP**, already franchises, led by *Steins;Gate*, *Kimetsu no Yaiba*, *Made in Abyss* and *Cowboy Bebop*. Safer, but probably more expensive.
+- **157 proven IP**, already franchises, led by *Steins;Gate*, *Kimetsu no Yaiba*, *Made in Abyss* and *Cowboy Bebop*. Safer, but probably more expensive. Because of the franchise rule (#28), *Gintama°*, *Gintama'* and *Gintama.* appear as three separate originals in this list, although they are one franchise.
 - **86 untapped series**, still standalone, such as *Vinland Saga*, *Great Teacher Onizuka*, *Monster*, *Samurai Champloo* and *Boku dake ga Inai Machi*. These match the profile of past franchise successes before they grew.
 - **49 untapped films or single episodes**, such as *Kimi no Na wa.* and *Sen to Chihiro no Kamikakushi*. Huge and well loved, but a film is usually a complete story, so its franchise value is more about re-releases and merchandise than sequels.
 
@@ -109,7 +109,7 @@ This is a shortlist, not the Top 10. The final ranking combines it with the clus
 
 - **Half the catalog has no reviews**, so review scores and sentiment describe the reviewed half only.
 - **Small audiences give noisy ratings.** Titles with a few hundred members can show extreme scores.
-- **The franchise rule is a title match** (#5). It splits some franchises (the Gintama entries land in 5 groups) and misses some Japanese sequel words (*Zoku*, *San*, *Shi*), so several "untapped" leads are actually sequels and must be checked by hand. Details are in a comment on #7.
+- **The franchise rule is a title match** (#5). It splits some franchises (the Gintama entries land in 5 groups) and misses some Japanese sequel words (*Zoku*, *San*, *Shi*), so several leads in both lists are actually sequels or duplicates and must be checked by hand. The fix is tracked in #28.
 - **The snapshot is around 2020**, so recent titles have had less time to gather members and sequels.
 - **No format column**: films, specials and OVAs are mixed together as single episodes.
 - These are associations, not causes. A high rating goes with franchise growth, but the data can't show that the rating caused it.
