@@ -166,3 +166,5 @@ These columns are produced by `src/capstone/clustering.py::run_clustering_pipeli
 | `cluster_label` | `string` | No | Strategic business archetype: *Mainstream Hit*, *Hidden Gem*, *High-Rated Niche*, *Franchise Property*, *Underperforming Catalog*. |
 | `pca_x` | `float64` | Yes | First principal component projection coordinate for visual reporting. |
 | `pca_y` | `float64` | Yes | Second principal component projection coordinate for visual reporting. |
+## Clustering Output Columns
+- `cluster_id` and `cluster_label` are produced by `run_clustering_pipeline` in `src/capstone/clustering.py` rather than returned directly as columns of `load_anime()`.
