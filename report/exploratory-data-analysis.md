@@ -113,3 +113,45 @@ This is a shortlist, not the Top 10. The final ranking combines it with the clus
 - **The snapshot is around 2020**, so recent titles have had less time to gather members and sequels.
 - **No format column**: films, specials and OVAs are mixed together as single episodes.
 - These are associations, not causes. A high rating goes with franchise growth, but the data can't show that the rating caused it.
+
+## 6. Executive Dashboard and Business Implications
+
+_Ticket #8 — Market Intelligence & Visualization_
+
+The exploratory data analysis was consolidated
+into an executive dashboard containing 12 key
+visualizations with supporting business insights.
+
+### Key Success Factors
+
+- High audience ratings and strong popularity.
+- High-performing genres.
+- Seasonal formats containing 13–26 episodes.
+- Strong audience engagement and fan loyalty.
+- Positive review sentiment, interpreted within genre.
+- Long-term franchise growth potential.
+
+### Business Application
+
+The streaming service should balance established
+hits with highly rated titles that demonstrate
+potential for audience growth.
+
+The analysis identifies 146 potential acquisition
+opportunities within the underpriced zone.
+Actual licensing costs must be evaluated before
+determining their financial value.
+
+Franchise classifications require additional
+validation as identified in Ticket #28.
+
+### Supporting Deliverables
+
+- `notebooks/Yiesha/03-eda-dashboard.ipynb`
+- `report/business-insights.md`
+- `report/market-trends.md`
+
+These deliverables translate the exploratory
+findings from Ticket #7 into actionable business
+recommendations for content acquisition and
+franchise investment.
