@@ -130,7 +130,7 @@ Engineered features (method and limits in `report/data-cleaning.md`, section 7):
 | `adjusted_review_score` | number | `mean_review_score` blended with 5 imaginary reviews at the catalog average (7.33), so titles with few reviews are pulled toward the average. Blank if no reviews. Use this rather than `mean_review_score` when ranking. |
 | `genre_count` | whole number | Number of genre tags (0–13). |
 | `genre_<name>` | true/false | One column per genre (43 in all), e.g. `genre_action`, `genre_slice_of_life`, `genre_sci_fi`. True if the anime has that tag. |
-| `franchise` | text | Franchise root inferred from the title, e.g. "naruto" for "Naruto: Shippuuden". A heuristic: it can merge unrelated titles or split one franchise. |
+| `franchise` | text | Franchise root inferred from the title, e.g. "naruto" for "Naruto: Shippuuden". Trailing periods, apostrophes, degree signs and `(Shinsaku)` are removed along with existing edition and sequel markers. Trailing `San`, `Shi`, `Zoku Shou` and leading `Zoku` or `Zoku Shou` are removed only if the remaining root matches another catalog title’s normalized root. This is a heuristic: unrelated titles can still merge, and differently named Monogatari entries cannot reliably be linked by title alone. |
 | `franchise_size` | whole number | Number of entries (seasons, movies, OVAs, specials) sharing the franchise root. 1 = standalone. |
 | `franchise_members` | whole number | `members` summed across the franchise's entries: total reach, not unique viewers. |
 | `is_sequel` | true/false | True unless this is the franchise's earliest-starting entry. Remakes and side stories count as sequels. |
