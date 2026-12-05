@@ -1,6 +1,7 @@
 """Engineered features on the cleaned anime table."""
 
 import re
+from collections.abc import Collection
 
 import pandas as pd
 
@@ -15,12 +16,27 @@ EDITION_SUFFIX = re.compile(r"\s*\((\d{4}|TV)\)$")  # "Hunter x Hunter (2011)", 
 PRIOR_REVIEWS = 5
 
 
-def franchise_root(title: str) -> str:
-    """The franchise a title belongs to: its title without the subtitle, year, "(TV)" or sequel markers."""
-    root = EDITION_SUFFIX.sub("", title).split(": ")[0]
-    while (stripped := SEQUEL_MARKER.sub("", root)) != root:
+def franchise_root(title: str, known_roots: Collection[str] = ()) -> str:
+    """Normalize a title; remove ambiguous Japanese markers only with catalog evidence."""
+    root = title.split(": ")[0].strip()
+    while True:
+        stripped = re.sub(r"[.'°]+$", "", root).rstrip()
+        stripped = re.sub(r"\s*\(Shinsaku\)$", "", stripped, flags=re.IGNORECASE)
+        stripped = EDITION_SUFFIX.sub("", stripped)
+        stripped = SEQUEL_MARKER.sub("", stripped).strip()
+        if stripped == root:
+            break
         root = stripped
-    return root.strip().lower()
+    root = root.lower()
+    # Zoku can be a prefix or part of the trailing phrase Zoku Shou.
+    candidates = (
+        re.sub(r"\s+(?:san|shi|zoku shou)$", "", root),
+        re.sub(r"^zoku(?: shou)?\s+", "", root),
+    )
+    for candidate in candidates:
+        if candidate != root and candidate in known_roots:
+            return candidate
+    return root
 
 
 def add_features(anime: pd.DataFrame) -> pd.DataFrame:
@@ -39,7 +55,8 @@ def add_features(anime: pd.DataFrame) -> pd.DataFrame:
     flags.columns = [_genre_column(g) for g in flags.columns]
     table = table.join(flags.reindex(table.index, fill_value=False))
 
-    table["franchise"] = table["title"].map(franchise_root)
+    roots = set(table["title"].map(franchise_root))
+    table["franchise"] = table["title"].map(lambda title: franchise_root(title, roots))
     franchises = table.groupby("franchise")
     table["franchise_size"] = franchises["uid"].transform("size")
     table["franchise_members"] = franchises["members"].transform("sum")
