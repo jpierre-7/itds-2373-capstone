@@ -82,8 +82,25 @@ def test_franchise_columns_group_titles_by_root():
         anime(4, title="Kimi no Na wa.", members=800, start="2016-08-26"),
     ])).set_index("uid")
 
-    assert table["franchise"].to_dict() == {1: "shingeki no kyojin", 2: "shingeki no kyojin", 3: "shingeki no kyojin", 4: "kimi no na wa."}
+    assert table["franchise"].to_dict() == {1: "shingeki no kyojin", 2: "shingeki no kyojin", 3: "shingeki no kyojin", 4: "kimi no na wa"}
     assert table["franchise_size"].to_dict() == {1: 3, 2: 3, 3: 3, 4: 1}
     assert table["franchise_members"].to_dict() == {1: 1500, 2: 1500, 3: 1500, 4: 800}
     # the earliest-starting entry is the original; every other entry is a sequel or side story
     assert table["is_sequel"].to_dict() == {1: False, 2: True, 3: True, 4: False}
+
+
+@pytest.mark.parametrize("title", ["Gintama.", "Gintama'", "Gintama°", "Gintama (Shinsaku)", "Gintama' (2011)"])
+def test_gintama_variants(title):
+    assert franchise_root(title) == "gintama"
+
+
+def test_japanese_markers_require_catalog_root():
+    titles = ["Natsume Yuujinchou", "Natsume Yuujinchou San", "Natsume Yuujinchou Shi",
+              "Zoku Natsume Yuujinchou", "Mushishi", "Mushishi Zoku Shou",
+              "Mo Dao Zu Shi", "Ai to Shi", "Zoku Zoku Mura no Obake-tachi",
+              "Owarimonogatari", "Zoku Owarimonogatari"]
+    table = add_features(pd.DataFrame([anime(i, title=t) for i, t in enumerate(titles)])).set_index("title")
+    assert table["franchise"].tolist() == ["natsume yuujinchou"] * 4 + ["mushishi"] * 2 + [
+        "mo dao zu shi", "ai to shi", "zoku zoku mura no obake-tachi", "owarimonogatari", "owarimonogatari"]
+    assert table["is_sequel"].tolist() == [False, True, True, True, False, True, False, False, False, False, True]
+    assert table["franchise_size"].tolist() == [4]*4 + [2]*2 + [1]*3 + [2]*2
