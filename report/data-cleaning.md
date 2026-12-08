@@ -117,7 +117,7 @@ Titles that share a root form a franchise. "Naruto: Shippuuden", "Detective Cona
 - `franchise_members`: members summed across entries. This is total reach, not unique viewers, because a viewer who listed three seasons is counted three times.
 - `is_sequel`: True unless the entry is the franchise's earliest-starting one
 
-In total, 6,277 anime (39%) belong to 1,983 franchises with two or more entries. The largest by reach are Shingeki no Kyojin (12 entries, 4.6M members summed), Sword Art Online and Naruto.
+In total, 6,315 anime (39%) belong to 1,976 franchises with two or more entries. The largest by reach are Shingeki no Kyojin (12 entries, 4.6M members summed), Sword Art Online and Naruto.
 
 **Limits.** Matching on titles is a heuristic, and it fails in three known ways:
 

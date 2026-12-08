@@ -87,14 +87,14 @@ into franchises increases with audience ratings:
 | Original Rating | Franchise Growth Rate |
 |-----------------|-----------------------|
 | Below 6         | 7%                    |
-| 6 to below 7    | 17%                   |
-| 7 to below 8    | 32%                   |
+| 6 to below 7    | 18%                   |
+| 7 to below 8    | 33%                   |
 | 8 or higher     | 47%                   |
 
 Highly rated original anime should be considered
 for long-term franchise investment opportunities.
 
-These rates will be re-checked after the franchise rule fix in issue #28, as documented in the EDA report.
+Re-checked after the franchise rule fix (#28, merged in #31): the rates are unchanged to within one percentage point.
 
 Supporting Evidence: Chart 13.
 
