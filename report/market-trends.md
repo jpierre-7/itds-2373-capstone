@@ -109,7 +109,7 @@ Highly rated originals with strong audience
 engagement may offer opportunities for
 sequels, spin-offs, and merchandise.
 
-These franchise growth rates will be re-checked after the franchise rule fix in issue #28, as documented in the EDA report.
+Re-checked after the franchise rule fix (#28, merged in #31): the rates are unchanged to within one percentage point.
 
 Supporting Evidence: Charts 9, 13, and 14.
 

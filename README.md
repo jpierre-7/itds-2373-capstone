@@ -2,6 +2,8 @@
 
 Group capstone project for **ITDS 2373 Data Mining Methods** (HCC Eagle Online). [Assignment page](https://eagleonline.hccs.edu/courses/340537/assignments/9192438?module_item_id=25366780) · No due date · 100 points
 
+**Final deliverables:** [final report and Investment Recommendation Memo](report/final-report.md) · [board presentation](presentation/board-presentation.pdf) (Dec 7; the final report's section 11 lists what changed since)
+
 ## Team
 
 | Member | Role |

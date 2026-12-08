@@ -8,7 +8,7 @@ The brief asks which characteristics make anime successful, and where to look fo
 
 **Conventions.** Correlations are **Spearman**, which compares rankings so a few giant titles can't dominate. Typical values are **medians**, because audience sizes are extremely skewed.
 
-**Headline result.** Quality is the thread that ties the goals together. Better-rated anime reach bigger audiences (Spearman 0.68), earn far more loyal fans, and are much more likely to grow into franchises: **47%** of originals rated 8+ did, against **7%** of those rated under 6. These franchise rates will be re-checked after the franchise rule fix in #28.
+**Headline result.** Quality is the thread that ties the goals together. Better-rated anime reach bigger audiences (Spearman 0.68), earn far more loyal fans, and are much more likely to grow into franchises: **47%** of originals rated 8+ did, against **7%** of those rated under 6. These rates hold after the franchise rule fix (#31).
 
 ## 1. The data at a glance
 
@@ -23,7 +23,7 @@ The brief asks which characteristics make anime successful, and where to look fo
 | `n_favorites` | 13.3 | 0 | 0 | 4,914 | 21.3 |
 | `adjusted_review_score` | 7.14 | 7.24 | 2.49 | 9.34 | −0.82 |
 | `adjusted_review_sentiment` | 0.19 | 0.19 | −0.08 | 0.43 | −0.22 |
-| `franchise_size` | 3.47 | 1 | 1 | 67 | 5.66 |
+| `franchise_size` | 3.53 | 1 | 1 | 67 | 5.60 |
 
 Ratings, review scores and sentiment are balanced (mean ≈ median). Audience-type measures are extremely right-skewed. For `members`, the mean is about **15×** the median and only 17% of titles are above the mean: 42% of titles have under 1,000 members, while 25 titles have over a million (the largest is *Death Note*). The analysis therefore uses medians and log scales throughout.
 
@@ -74,9 +74,9 @@ An **original** is a first entry (`is_sequel` False). It "grew into a franchise"
 
 | Rating of the original | under 6 | 6–7 | 7–8 | 8+ |
 |---|---|---|---|---|
-| Share that grew into a franchise | 7% | 17% | 32% | **47%** |
+| Share that grew into a franchise | 7% | 18% | 33% | **47%** |
 
-Overall, **17%** of 11,922 originals grew. Those that grew had far bigger audiences (median **14,379** vs **826** members), higher ratings (6.81 vs 6.10) and more loyal fans. A **high rating plus a large, loyal audience** is the profile of a future franchise.
+Overall, **17%** of 11,877 originals grew. Those that grew had far bigger audiences (median **14,050** vs **816** members), higher ratings (6.81 vs 6.10) and more loyal fans. A **high rating plus a large, loyal audience** is the profile of a future franchise.
 
 ### 2.8 Market trends (chart 15)
 
@@ -92,11 +92,11 @@ Overall, **17%** of 11,922 originals grew. Those that grew had far bigger audien
 
 ## 3. Where the evidence points
 
-Combining the findings, a strong licensing lead is an **original rated 8+** with an audience at least as large as a typical franchise original (14,379 members). **292** originals qualify:
+Combining the findings, a strong licensing lead is an **original rated 8+** with an audience at least as large as a typical franchise original (14,050 members). **284** originals qualify:
 
-- **157 proven IP**, already franchises, led by *Steins;Gate*, *Kimetsu no Yaiba*, *Made in Abyss* and *Cowboy Bebop*. Safer, but probably more expensive. Because of the franchise rule (#28), *Gintama°*, *Gintama'* and *Gintama.* appear as three separate originals in this list, although they are one franchise.
-- **86 untapped series**, still standalone, such as *Vinland Saga*, *Great Teacher Onizuka*, *Monster*, *Samurai Champloo* and *Boku dake ga Inai Machi*. These match the profile of past franchise successes before they grew.
-- **49 untapped films or single episodes**, such as *Kimi no Na wa.* and *Sen to Chihiro no Kamikakushi*. Huge and well loved, but a film is usually a complete story, so its franchise value is more about re-releases and merchandise than sequels.
+- **152 proven IP**, already franchises, led by *Steins;Gate*, *Ginga Eiyuu Densetsu*, *Koe no Katachi* and *Kimetsu no Yaiba*. Safer, but probably more expensive.
+- **84 untapped series**, still standalone, such as *Vinland Saga*, *Great Teacher Onizuka*, *Monster*, *Samurai Champloo* and *Boku dake ga Inai Machi*. These match the profile of past franchise successes before they grew.
+- **48 untapped films or single episodes**, such as *Kimi no Na wa.* and *Sen to Chihiro no Kamikakushi*. Huge and well loved, but a film is usually a complete story, so its franchise value is more about re-releases and merchandise than sequels.
 
 This is a shortlist, not the Top 10. The final ranking combines it with the clusters and the predictive model.
 
@@ -109,7 +109,7 @@ This is a shortlist, not the Top 10. The final ranking combines it with the clus
 
 - **Half the catalog has no reviews**, so review scores and sentiment describe the reviewed half only.
 - **Small audiences give noisy ratings.** Titles with a few hundred members can show extreme scores.
-- **The franchise rule is a title match** (#5). It splits some franchises (the Gintama entries land in 5 groups) and misses some Japanese sequel words (*Zoku*, *San*, *Shi*), so several leads in both lists are actually sequels or duplicates and must be checked by hand. The fix is tracked in #28.
+- **The franchise rule is a title match** (#5). The fix in #31 (#28) joined the Gintama variants and the *Zoku*, *San* and *Shi* sequels, but differently named entries still split: the Monogatari seasons do not join one franchise, and neither do "K-On!!" and "K-On!". Leads in both lists should still be checked by hand.
 - **The snapshot is around 2020**, so recent titles have had less time to gather members and sequels.
 - **No format column**: films, specials and OVAs are mixed together as single episodes.
 - These are associations, not causes. A high rating goes with franchise growth, but the data can't show that the rating caused it.
@@ -143,7 +143,7 @@ Actual licensing costs must be evaluated before
 determining their financial value.
 
 Franchise classifications require additional
-validation as identified in Ticket #28.
+validation: the title-matching rule (fixed in #31 for #28) still cannot link differently named entries such as the Monogatari seasons.
 
 ### Supporting Deliverables
 
